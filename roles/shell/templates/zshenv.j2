@@ -34,6 +34,11 @@ fi
 
 # rbenv shims for every shell, so agent/ssh shells get the rbenv Ruby, not Apple's 2.6 (2026-12-13)
 [ -d "$HOME/.rbenv/shims" ] && path=("$HOME/.rbenv/shims" ${path:#$HOME/.rbenv/shims})
+
+# OpenRig CLI (rig) for non-interactive ssh (2026-12-22). ~/.local/node-current is a symlink to the node that holds rig; the
+# OpenRig autoupgrade repoints/installs there. APPENDED (last), so it never shadows nvm's default node or ~/bin; rig's
+# `#!/usr/bin/env node` then runs on whichever node resolves first (verified on the M2 under nvm 24.24.0). No ~/bin symlink.
+[ -d "$HOME/.local/node-current/bin" ] && [[ ":$PATH:" != *":$HOME/.local/node-current/bin:"* ]] && path=($path "$HOME/.local/node-current/bin")
 export LANG="${LANG:-en_US.UTF-8}"
 
 # Machine-specific secrets (~/.config/appydave/.env.secrets) are NOT loaded here (keys clean-up, 2026-12-02).
